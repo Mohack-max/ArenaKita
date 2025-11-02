@@ -1,0 +1,45 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    
+    <!-- Head -->
+    <path
+        android:fillColor="#FFE0B2"
+        android:pathData="M60,20 A15,15 0 1,1 60,50 A15,15 0 1,1 60,20 Z"/>
+    
+    <!-- Hat -->
+    <path
+        android:fillColor="#9C27B0"
+        android:pathData="M45,20 L60,10 L75,20 Z"/>
+    
+    <!-- Body (Robe) -->
+    <path
+        android:fillColor="#7B1FA2"
+        android:pathData="M40,50 L80,50 L85,90 L35,90 Z"/>
+    
+    <!-- Arms -->
+    <path
+        android:fillColor="#FFE0B2"
+        android:pathData="M35,55 L30,75 L35,75 L40,55 Z"/>
+    <path
+        android:fillColor="#FFE0B2"
+        android:pathData="M85,55 L90,75 L85,75 L80,55 Z"/>
+    
+    <!-- Staff -->
+    <path
+        android:fillColor="#8D6E63"
+        android:pathData="M28,50 L28,85 L30,85 L30,50 Z"/>
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M29,45 A5,5 0 1,1 29,55 A5,5 0 1,1 29,45 Z"/>
+    
+    <!-- Legs -->
+    <path
+        android:fillColor="#4A148C"
+        android:pathData="M48,90 L48,110 L55,110 L55,90 Z"/>
+    <path
+        android:fillColor="#4A148C"
+        android:pathData="M65,90 L65,110 L72,110 L72,90 Z"/>
+</vector>

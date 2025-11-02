@@ -1,0 +1,40 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    
+    <!-- Head -->
+    <path
+        android:fillColor="#FFD4A3"
+        android:pathData="M60,20 A15,15 0 1,1 60,50 A15,15 0 1,1 60,20 Z"/>
+    
+    <!-- Body -->
+    <path
+        android:fillColor="#FF5722"
+        android:pathData="M45,50 L75,50 L75,80 L45,80 Z"/>
+    
+    <!-- Arms -->
+    <path
+        android:fillColor="#FFD4A3"
+        android:pathData="M40,55 L35,75 L40,75 L45,55 Z"/>
+    <path
+        android:fillColor="#FFD4A3"
+        android:pathData="M80,55 L85,75 L80,75 L75,55 Z"/>
+    
+    <!-- Legs -->
+    <path
+        android:fillColor="#2196F3"
+        android:pathData="M48,80 L48,110 L55,110 L55,80 Z"/>
+    <path
+        android:fillColor="#2196F3"
+        android:pathData="M65,80 L65,110 L72,110 L72,80 Z"/>
+    
+    <!-- Weapon (Sword) -->
+    <path
+        android:fillColor="#9E9E9E"
+        android:pathData="M85,60 L95,50 L97,52 L87,62 Z"/>
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M84,61 L86,63 L88,61 L86,59 Z"/>
+</vector>

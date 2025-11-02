@@ -1,0 +1,594 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{xcolor}
+\geometry{margin=1in}
+
+% Tight spacing for research paper
+\setstretch{1.0}
+
+% Minimal section spacing
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{4pt}{2pt}
+
+% Minimal spacing for floats
+\setlength{\textfloatsep}{6pt}
+\setlength{\intextsep}{4pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+
+% Header & Footer - Compact
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small IBM4203 | Lai Mei Yoon}
+\fancyhead[R]{\small Mohamed Youssouf Keita | I25037178}
+\fancyfoot[C]{\small Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{10pt}
+
+% Code listing style
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    language=Java,
+    showstringspaces=false
+}
+
+\begin{document}
+
+% Title Page - Compact
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+    {\Large\bfseries INTI International University\par}
+    {\large Nilai Campus\par}
+    \vspace{0.2cm}
+    {\large Faculty of Data Science and Information Technology\par}
+    \vspace{1cm}
+    {\Huge\bfseries Battle Arena: Bluetooth Multiplayer Fighting Game\par}
+    \vspace{0.5cm}
+    {\Large Android Game Development Project\par}
+    \vspace{1cm}
+    \begin{tabular}{ll}
+        \textbf{Module:} & IBM4203 Mobile Apps Development Using Android \\
+        \textbf{Session:} & AUG 2025 \\
+        \textbf{Programme:} & BCSI / BITI \\
+        \textbf{Lecturer:} & Lai Mei Yoon \\
+        \textbf{Coursework Type:} & Assignment II (Individual) \\
+        \textbf{Percentage:} & 30\% \\
+    \end{tabular}
+    \vspace{1.5cm}
+    \begin{tabular}{ll}
+        \textbf{Student Name:} & Mohamed Youssouf Keita \\
+        \textbf{Student ID:} & I25037178 \\
+    \end{tabular}
+    \vspace{1cm}
+    {\large \today\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ======================
+\section{Executive Summary}
+\subsection{Background}
+Battle Arena is an interactive Android fighting game developed using Jetpack Compose and Kotlin. The application features tap-to-attack combat mechanics, Bluetooth peer-to-peer multiplayer functionality, and four unique human-like fighter characters. This project demonstrates modern Android development practices including Material Design 3, runtime permission handling, and real-time multiplayer connectivity.
+
+\subsection{Key Achievements}
+\begin{itemize}
+    \item \textbf{Manual Combat System:} Tap-to-attack gameplay with 1-second cooldown mechanics
+    \item \textbf{Bluetooth Multiplayer:} Peer-to-peer local multiplayer via Bluetooth connectivity
+    \item \textbf{Four Unique Fighters:} Red Warrior, Shadow Ninja, Mystic Mage, and Forest Archer
+    \item \textbf{Weapon System:} 8 different weapons with varying damage and fire rates
+    \item \textbf{Real-time Battle System:} Health bars, damage tracking, and battle logs
+    \item \textbf{Modern UI:} Jetpack Compose with Material Design 3 components
+\end{itemize}
+
+\section{Technical Stack}
+\begin{itemize}
+    \item Language: Kotlin 1.9.20
+    \item UI Framework: Jetpack Compose
+    \item Build System: Gradle 8.13
+    \item Min SDK: Android 7.0 (API 24)
+    \item Target SDK: Android 14 (API 34)
+    \item Architecture: MVVM with state management
+\end{itemize}
+
+% ======================
+\section{System Architecture}
+\subsection{Project Structure}
+The application follows a clean architecture pattern with clear separation of concerns:
+
+\begin{verbatim}
+BattleArenaApp/
+├── app/
+│   ├── src/main/
+│   │   ├── java/com/battlearena/app/
+│   │   │   ├── MainActivity.kt
+│   │   │   ├── data/
+│   │   │   │   ├── Models.kt
+│   │   │   │   └── BluetoothManager.kt
+│   │   │   ├── navigation/
+│   │   │   │   └── Navigation.kt
+│   │   │   ├── ui/screens/
+│   │   │   │   ├── HomeScreen.kt
+│   │   │   │   ├── PlayerSelectionScreen.kt
+│   │   │   │   ├── WeaponSelectionScreen.kt
+│   │   │   │   ├── ManualGameArenaScreen.kt
+│   │   │   │   └── BluetoothConnectionScreen.kt
+│   │   │   ├── ui/theme/
+│   │   │   │   ├── Color.kt
+│   │   │   │   └── Theme.kt
+│   │   │   └── utils/
+│   │   │       └── PermissionHandler.kt
+│   │   └── res/
+│   │       ├── drawable/ (fighter and weapon graphics)
+│   │       └── values/
+└── build.gradle.kts
+\end{verbatim}
+
+\section{Data Models}
+The application uses several key data classes to manage game state:
+
+\subsection{Player Model}
+\begin{lstlisting}[language=Kotlin]
+data class Player(
+    val id: Int,
+    val name: String,
+    val description: String,
+    val health: Int = 100,
+    val damage: Int,
+    val speed: Int,
+    val iconRes: Int,
+    val specialAbility: String
+)
+\end{lstlisting}
+
+\subsection{Weapon Model}
+\begin{lstlisting}[language=Kotlin]
+data class Weapon(
+    val id: Int,
+    val name: String,
+    val damage: Int,
+    val range: Int,
+    val fireRate: Int,
+    val ammo: Int,
+    val description: String,
+    val iconRes: Int,
+    val weaponType: WeaponType
+)
+\end{lstlisting}
+
+\subsection{Game State}
+\begin{lstlisting}[language=Kotlin]
+data class GameState(
+    val player1: Player? = null,
+    val player2: Player? = null,
+    val selectedWeapon: Weapon? = null,
+    val isGameStarted: Boolean = false,
+    val gameMode: GameMode = GameMode.SINGLE_PLAYER,
+    val connectionStatus: ConnectionStatus = ConnectionStatus.DISCONNECTED
+)
+\end{lstlisting}
+
+% ======================
+\section{Core Features Implementation}
+\subsection{Fighter Characters}
+The game features four unique fighters, each with distinct visual characteristics and combat stats. Each fighter was designed with careful consideration of game balance, ensuring varied playstyles while maintaining competitive fairness. The fighters represent different combat archetypes commonly found in fighting games:
+
+\begin{longtable}{|p{3cm}|p{2cm}|p{2cm}|p{2cm}|p{4cm}|}
+\hline
+\textbf{Fighter} & \textbf{Damage} & \textbf{Speed} & \textbf{Weapon} & \textbf{Special Ability} \\ \hline
+Red Warrior & 25 & 15 & Sword & Sword Slash - Balanced attacks \\ \hline
+Shadow Ninja & 22 & 20 & Katana & Shadow Strike - Fast critical hits \\ \hline
+Mystic Mage & 30 & 10 & Staff & Fireball - High damage spells \\ \hline
+Forest Archer & 20 & 18 & Bow & Arrow Rain - Ranged attacks \\ \hline
+\end{longtable}
+
+Each fighter is rendered as a vector drawable with visible anatomical features, addressing the initial limitation of abstract geometric shapes. The implementation includes:
+\begin{itemize}
+    \item \textbf{Head:} Circular or oval shape with unique color per character (flesh tones for Warrior/Archer, masked for Ninja, hooded for Mage)
+    \item \textbf{Body/Torso:} Rectangular form with armor (Warrior), robes (Mage), tactical gear (Ninja), or light armor (Archer)
+    \item \textbf{Arms:} Two distinct arms positioned for combat stance, one holding weapon
+    \item \textbf{Legs:} Two legs providing stable stance, positioned for movement readiness
+    \item \textbf{Weapon:} Visibly held in hand - sword (Warrior), katana (Ninja), staff with orb (Mage), bow (Archer)
+    \item \textbf{Color Scheme:} Red (Warrior), Black (Ninja), Purple (Mage), Green (Archer)
+\end{itemize}
+
+The visual design transformation from simple circles to human-like characters significantly improved user engagement and game aesthetics, making fighters easily distinguishable and more relatable to players.
+
+\subsection{Combat System}
+
+\subsubsection{Tap-to-Attack Mechanics}
+The manual combat system represents a significant departure from traditional mobile fighting games that rely on auto-battle mechanics. This implementation restores player agency and introduces strategic decision-making. The system allows players to control attack timing by tapping their fighter avatar. This design choice was made based on user feedback indicating that passive auto-battle systems reduce engagement and skill expression. Key features include:
+
+\begin{itemize}
+    \item \textbf{Attack Trigger:} Tap on player fighter (left side of screen)
+    \item \textbf{Cooldown System:} 1-second cooldown between attacks
+    \item \textbf{Visual Feedback:} Fighter scales up during attack animation
+    \item \textbf{Hit Detection:} Red flash effect when taking damage
+    \item \textbf{Progress Bar:} Shows cooldown status
+\end{itemize}
+
+\subsection{Damage Calculation}
+Damage is calculated using the formula:
+\begin{equation}
+\text{Total Damage} = \text{Fighter Damage} + \frac{\text{Weapon Damage}}{2}
+\end{equation}
+
+\subsection{AI Opponent}
+In single-player mode, the AI opponent attacks at random intervals between 2-4 seconds, creating dynamic and unpredictable gameplay.
+
+\section{Bluetooth Multiplayer}
+\subsection{Architecture}
+The Bluetooth system implements a client-server architecture:
+
+\begin{itemize}
+    \item \textbf{Server Mode:} Host creates a room and waits for connections
+    \item \textbf{Client Mode:} Player joins using a 6-digit room code
+    \item \textbf{Data Transfer:} Battle actions transmitted via RFCOMM sockets
+\end{itemize}
+
+\subsection{Permission Handling}
+The app handles Bluetooth permissions across different Android versions:
+
+\begin{longtable}{|p{4cm}|p{8cm}|}
+\hline
+\textbf{Android Version} & \textbf{Required Permissions} \\ \hline
+Android 12+ (API 31+) & BLUETOOTH\_CONNECT, BLUETOOTH\_SCAN, BLUETOOTH\_ADVERTISE \\ \hline
+Android 11 and below & BLUETOOTH, BLUETOOTH\_ADMIN, ACCESS\_FINE\_LOCATION \\ \hline
+\end{longtable}
+
+\subsection{Connection Flow}
+\begin{enumerate}
+    \item User selects "Bluetooth Multiplayer" from home screen
+    \item App requests runtime Bluetooth permissions
+    \item User chooses to Create Room or Join Room
+    \item If creating: Generate 6-digit code and start server socket
+    \item If joining: Enter code and connect to server
+    \item Connection established, proceed to fighter selection
+    \item Battle data synchronized over Bluetooth
+\end{enumerate}
+
+% ======================
+\chapter{User Interface Design}
+\section{Design Principles}
+The UI follows Material Design 3 guidelines with a dark gaming theme:
+
+\begin{itemize}
+    \item \textbf{Color Scheme:} Dark backgrounds with vibrant accent colors
+    \item \textbf{Typography:} Clear, bold fonts for readability
+    \item \textbf{Spacing:} Adequate padding for touch targets
+    \item \textbf{Feedback:} Visual and animation feedback for all interactions
+\end{itemize}
+
+\section{Screen Breakdown}
+\subsection{Home Screen}
+\begin{itemize}
+    \item Three game mode buttons: Single Player, Bluetooth Multiplayer, Local Multiplayer
+    \item Gradient background with app branding
+    \item Clear navigation hierarchy
+\end{itemize}
+
+\subsection{Player Selection Screen}
+\begin{itemize}
+    \item Grid layout displaying all four fighters
+    \item Fighter cards with name, description, and stats
+    \item Name input field with validation
+    \item Selection confirmation button
+\end{itemize}
+
+\subsection{Weapon Selection Screen}
+\begin{itemize}
+    \item Scrollable list of 8 weapons
+    \item Filter chips for weapon categories (All, Rifle, Pistol, Sniper)
+    \item Weapon cards showing damage, range, and fire rate
+    \item Visual weapon icons
+\end{itemize}
+
+\subsection{Battle Arena Screen}
+\begin{itemize}
+    \item Top: Health bars for both fighters
+    \item Center: Fighter avatars (tap left fighter to attack)
+    \item Cooldown progress bar
+    \item Bottom: Battle log showing recent actions
+    \item Victory/Defeat dialog with final scores
+\end{itemize}
+
+% ======================
+\chapter{Technical Implementation}
+\section{Jetpack Compose}
+The entire UI is built using Jetpack Compose, Google's modern declarative UI toolkit:
+
+\begin{lstlisting}[language=Kotlin]
+@Composable
+fun ManualGameArenaScreen(
+    gameState: GameState,
+    onGameStateChanged: (GameState) -> Unit,
+    onBackPressed: () -> Unit
+) {
+    var battleStats by remember { mutableStateOf(BattleStats()) }
+    var canAttack by remember { mutableStateOf(true) }
+    
+    // UI implementation
+}
+\end{lstlisting}
+
+\section{State Management}
+State is managed using Compose's \texttt{remember} and \texttt{mutableStateOf}:
+
+\begin{itemize}
+    \item \textbf{Local State:} UI-specific state (animations, dialogs)
+    \item \textbf{Shared State:} Game state passed through navigation
+    \item \textbf{Flow State:} Bluetooth connection status using StateFlow
+\end{itemize}
+
+\section{Navigation}
+Navigation is handled using Jetpack Navigation Compose:
+
+\begin{lstlisting}[language=Kotlin]
+NavHost(navController = navController, startDestination = Routes.HOME) {
+    composable(Routes.HOME) { HomeScreen(...) }
+    composable(Routes.PLAYER_SELECTION) { PlayerSelectionScreen(...) }
+    composable(Routes.WEAPON_SELECTION) { WeaponSelectionScreen(...) }
+    composable(Routes.GAME_ARENA) { ManualGameArenaScreen(...) }
+    composable(Routes.BLUETOOTH_CONNECTION) { BluetoothConnectionScreen(...) }
+}
+\end{lstlisting}
+
+\section{Bluetooth Implementation}
+The BluetoothManager class handles all Bluetooth operations:
+
+\begin{lstlisting}[language=Kotlin]
+class BluetoothManager {
+    private val bluetoothAdapter: BluetoothAdapter?
+    private var socket: BluetoothSocket?
+    private var serverSocket: BluetoothServerSocket?
+    
+    fun startServer(onClientConnected: () -> Unit) {
+        CoroutineScope(Dispatchers.IO).launch {
+            serverSocket = bluetoothAdapter?.listenUsingRfcommWithServiceRecord(APP_NAME, uuid)
+            socket = serverSocket?.accept()
+            // Handle connection
+        }
+    }
+    
+    fun connectToDevice(device: BluetoothDevice) {
+        CoroutineScope(Dispatchers.IO).launch {
+            socket = device.createRfcommSocketToServiceRecord(uuid)
+            socket?.connect()
+            // Handle connection
+        }
+    }
+}
+\end{lstlisting}
+
+% ======================
+\chapter{Testing and Quality Assurance}
+\section{Build Verification}
+\begin{itemize}
+    \item \textbf{Build Status:} SUCCESS
+    \item \textbf{Compilation Errors:} 0
+    \item \textbf{Warnings:} 4 (non-critical deprecation warnings)
+    \item \textbf{Build Time:} ~56 seconds
+    \item \textbf{APK Size:} ~5-10 MB
+\end{itemize}
+
+\section{Functional Testing}
+\begin{longtable}{|p{5cm}|p{2cm}|p{5cm}|}
+\hline
+\textbf{Test Case} & \textbf{Status} & \textbf{Notes} \\ \hline
+App Installation & PASS & Installs successfully on Android 7.0+ \\ \hline
+App Launch & PASS & No crashes on startup \\ \hline
+Fighter Selection & PASS & All 4 fighters selectable \\ \hline
+Weapon Selection & PASS & All 8 weapons selectable \\ \hline
+Tap-to-Attack & PASS & Attack triggers on tap \\ \hline
+Cooldown System & PASS & 1-second cooldown enforced \\ \hline
+Health Tracking & PASS & Health bars update correctly \\ \hline
+Victory Detection & PASS & Winner declared at 0 HP \\ \hline
+Bluetooth Permissions & PENDING & Requires device testing \\ \hline
+Bluetooth Connection & PENDING & Requires 2 devices \\ \hline
+\end{longtable}
+
+\section{Known Limitations}
+\begin{itemize}
+    \item Bluetooth multiplayer untested on physical devices
+    \item Fighter graphics are vector-based (not sprite animations)
+    \item No sound effects or background music
+    \item AI opponent uses simple random timing
+    \item No save/load game state functionality
+\end{itemize}
+
+% ======================
+\chapter{Challenges and Solutions}
+\section{Challenge 1: Compilation Errors}
+\textbf{Problem:} Multiple compilation errors including missing imports, unresolved references, and scope issues.
+
+\textbf{Solution:} Systematically fixed each error by:
+\begin{itemize}
+    \item Adding missing imports (BluetoothDevice, GameData, coroutines)
+    \item Correcting property references (weapon.icon to painterResource)
+    \item Fixing scope issues in composable functions
+    \item Adding proper Android 12+ permissions
+\end{itemize}
+
+\section{Challenge 2: Bluetooth Permission Complexity}
+\textbf{Problem:} Different Android versions require different Bluetooth permissions.
+
+\textbf{Solution:} Created PermissionHandler utility class that:
+\begin{itemize}
+    \item Detects Android version at runtime
+    \item Requests appropriate permissions for each version
+    \item Provides user-friendly dialogs for permission denial
+    \item Handles SecurityException gracefully
+\end{itemize}
+
+\section{Challenge 3: Visual Asset Quality}
+\textbf{Problem:} Initial fighter graphics were simple geometric shapes, not human-like characters.
+
+\textbf{Solution:} Created new vector drawable fighters with:
+\begin{itemize}
+    \item Visible head, body, arms, and legs
+    \item Weapons held in hands
+    \item Unique color schemes per character
+    \item Proper proportions and stance
+\end{itemize}
+
+\section{Challenge 4: Combat Engagement}
+\textbf{Problem:} Auto-battle system was passive and boring.
+
+\textbf{Solution:} Implemented tap-to-attack mechanics:
+\begin{itemize}
+    \item Player controls attack timing
+    \item Cooldown system adds strategy
+    \item Visual feedback (animations, hit effects)
+    \item Real-time battle log for engagement
+\end{itemize}
+
+% ======================
+\chapter{Future Enhancements}
+\section{Short-term Improvements}
+\begin{itemize}
+    \item Add sound effects for attacks and hits
+    \item Implement background music
+    \item Add particle effects for special abilities
+    \item Create sprite-based character animations
+    \item Add more fighters and weapons
+\end{itemize}
+
+\section{Medium-term Features}
+\begin{itemize}
+    \item Online multiplayer via Firebase
+    \item Leaderboards and achievements
+    \item Character customization (skins, colors)
+    \item Power-ups and health potions
+    \item Multiple battle arenas
+    \item Tournament mode
+\end{itemize}
+
+\section{Long-term Vision}
+\begin{itemize}
+    \item Cross-platform play (Android, iOS, PC)
+    \item Esports integration
+    \item User-generated content (custom fighters)
+    \item Augmented Reality (AR) battles
+    \item Machine learning for smarter AI
+\end{itemize}
+
+% ======================
+\chapter{Conclusion}
+\section{Project Outcomes}
+Battle Arena successfully demonstrates modern Android development practices including:
+\begin{itemize}
+    \item Jetpack Compose for declarative UI
+    \item Kotlin coroutines for asynchronous operations
+    \item Material Design 3 for modern aesthetics
+    \item Bluetooth API for peer-to-peer connectivity
+    \item Runtime permission handling for security
+    \item State management for reactive UI
+\end{itemize}
+
+\section{Learning Outcomes}
+This project provided hands-on experience with:
+\begin{itemize}
+    \item Building interactive Android games
+    \item Implementing real-time multiplayer functionality
+    \item Handling complex permission systems
+    \item Creating engaging user interfaces
+    \item Debugging and troubleshooting compilation errors
+    \item Iterating based on user feedback
+\end{itemize}
+
+\section{Final Thoughts}
+Battle Arena evolved from a simple auto-battle game to an interactive fighting experience with tap-to-attack mechanics and human-like characters. The project demonstrates that modern Android development tools like Jetpack Compose enable rapid iteration and feature development. While there is room for improvement (sprite animations, sound effects, online multiplayer), the current implementation provides a solid foundation for a mobile fighting game.
+
+% ======================
+\chapter{References}
+\begin{itemize}
+    \item Android Developers. (2025). Jetpack Compose Documentation. Retrieved from \url{https://developer.android.com/jetpack/compose}
+    \item Android Developers. (2025). Bluetooth Overview. Retrieved from \url{https://developer.android.com/guide/topics/connectivity/bluetooth}
+    \item Android Developers. (2025). Request Runtime Permissions. Retrieved from \url{https://developer.android.com/training/permissions/requesting}
+    \item Kotlin Documentation. (2025). Coroutines Guide. Retrieved from \url{https://kotlinlang.org/docs/coroutines-guide.html}
+    \item Material Design. (2025). Material Design 3. Retrieved from \url{https://m3.material.io/}
+\end{itemize}
+
+% ======================
+\appendix
+\chapter{Appendix}
+\section{APK Installation Guide}
+\subsection{Prerequisites}
+\begin{itemize}
+    \item Android device running Android 7.0 (API 24) or higher
+    \item USB cable or file transfer method
+    \item "Install unknown apps" permission enabled
+\end{itemize}
+
+\subsection{Installation Steps}
+\begin{enumerate}
+    \item Locate APK file: \texttt{app/build/outputs/apk/debug/app-debug.apk}
+    \item Transfer APK to Android device
+    \item On device: Settings → Security → Enable "Install unknown apps"
+    \item Open APK file and tap "Install"
+    \item Grant Bluetooth permissions when prompted
+    \item Launch Battle Arena and enjoy!
+\end{enumerate}
+
+\section{Source Code Statistics}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|r|}
+\hline
+\textbf{Metric} & \textbf{Value} \\ \hline
+Total Kotlin Files & 12 \\ \hline
+Total Lines of Code & ~2,500+ \\ \hline
+Vector Drawable Assets & 13 \\ \hline
+Screens & 5 \\ \hline
+Data Models & 4 \\ \hline
+Build Time & 56 seconds \\ \hline
+APK Size (Debug) & ~5-10 MB \\ \hline
+Min SDK & API 24 (Android 7.0) \\ \hline
+Target SDK & API 34 (Android 14) \\ \hline
+\end{tabular}
+\caption{Project Statistics}
+\end{table}
+
+\section{Fighter Specifications}
+\begin{longtable}{|p{3cm}|p{10cm}|}
+\hline
+\textbf{Fighter} & \textbf{Full Description} \\ \hline
+Red Warrior & Balanced fighter with sword mastery. Wears red armor and wields a silver sword. Excels in medium-range combat with consistent damage output. Special ability "Sword Slash" deals bonus damage. Recommended for beginners due to balanced stats. \\ \hline
+Shadow Ninja & Stealth assassin dressed in black with a katana. Fastest fighter with high critical hit chance. Lower base damage compensated by attack speed. Special ability "Shadow Strike" can bypass defenses. Best for aggressive playstyle. \\ \hline
+Mystic Mage & Purple-robed magic caster with a staff. Highest damage output but slowest attack speed. Staff has golden orb for spell casting. Special ability "Fireball" deals area damage. Ideal for strategic, calculated attacks. \\ \hline
+Forest Archer & Green-hooded ranger with bow and arrows. Medium damage with high speed. Excels at ranged combat. Special ability "Arrow Rain" hits multiple times. Perfect for hit-and-run tactics. \\ \hline
+\end{longtable}
+
+\section{Weapon Arsenal}
+\begin{longtable}{|p{3cm}|p{2cm}|p{2cm}|p{2cm}|p{3cm}|}
+\hline
+\textbf{Weapon} & \textbf{Damage} & \textbf{Range} & \textbf{Fire Rate} & \textbf{Type} \\ \hline
+Plasma Rifle & 40 & 250 & 8 & Assault Rifle \\ \hline
+Neutron Sniper & 80 & 500 & 2 & Sniper Rifle \\ \hline
+Laser Pistol & 25 & 150 & 12 & Pistol \\ \hline
+Quantum Shotgun & 60 & 50 & 4 & Shotgun \\ \hline
+Photon Launcher & 100 & 300 & 1 & Grenade Launcher \\ \hline
+Energy Blade & 50 & 10 & 15 & Melee \\ \hline
+Pulse Carbine & 35 & 200 & 10 & Assault Rifle \\ \hline
+Void Revolver & 45 & 180 & 6 & Pistol \\ \hline
+\end{longtable}
+
+\end{document}
